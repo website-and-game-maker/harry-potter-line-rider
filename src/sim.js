@@ -26,14 +26,19 @@ function initial (pos = { x: 0, y: 0 }, vel = { x: 0.4, y: 0 }) {
   return s
 }
 // A group is one drawn stroke: consecutive solid lines plus their grid cells.
-function makeGroup (pts, firstId, flipped = false) {
+// power is the average number of red acceleration lines per segment (0 = plain; above 1 they are stacked, as builders do),
+// or a function giving the number for each segment.
+function makeGroup (pts, firstId, flipped = false, power = 0) {
   const lines = [], cells = new Map(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
   for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]) }
   for (let i = 0; i + 1 < pts.length; i++) {
-    const L = createLineFromJson({ id: firstId + i, type: LineTypes.SOLID, x1: pts[i][0], y1: pts[i][1], x2: pts[i + 1][0], y2: pts[i + 1][1], flipped, leftExtended: i > 0, rightExtended: i + 2 < pts.length })
-    const c = L.c, o = { id: L.id, ax: L.p1.x, ay: L.p1.y, nx: c.norm.x, ny: c.norm.y, vx: c.vec.x, vy: c.vec.y, il: c.invLengthSq, lb: c.leftBound, rb: c.rightBound, json: L.toJSON() }
-    lines.push(o)
-    for (const h of new Set(classicCells(L, 14))) { const a = cells.get(h); a ? a.unshift(o) : cells.set(h, [o]) }
+    const acc = typeof power === 'function' ? power(i) : Math.floor((i + 1) * power) - Math.floor(i * power)
+    for (let q = 0; q < Math.max(1, acc); q++) {
+      const L = createLineFromJson({ id: firstId + lines.length, type: acc ? LineTypes.ACC : LineTypes.SOLID, x1: pts[i][0], y1: pts[i][1], x2: pts[i + 1][0], y2: pts[i + 1][1], flipped, leftExtended: i > 0, rightExtended: i + 2 < pts.length })
+      const c = L.c, o = { id: L.id, ax: L.p1.x, ay: L.p1.y, nx: c.norm.x, ny: c.norm.y, vx: c.vec.x, vy: c.vec.y, il: c.invLengthSq, lb: c.leftBound, rb: c.rightBound, acx: c.acc ? c.acc.x : 0, acy: c.acc ? c.acc.y : 0, json: L.toJSON() }
+      lines.push(o)
+      for (const h of new Set(classicCells(L, 14))) { const a = cells.get(h); a ? a.unshift(o) : cells.set(h, [o]) }
+    }
   }
   return { lines, cells, box: [x0 - 24, y0 - 24, x1 + 24, y1 + 24] }
 }
@@ -75,7 +80,7 @@ function step (s, groups, touched) {
             let fx = L.ny * FR[i] * perp, fy = -L.nx * FR[i] * perp
             if (s[QX + i] >= nx) fx *= -1
             if (s[QY + i] < ny) fy *= -1
-            s[QX + i] = fx + s[QX + i]; s[QY + i] = fy + s[QY + i]; s[X + i] = nx; s[Y + i] = ny
+            s[QX + i] = fx + s[QX + i] + L.acx; s[QY + i] = fy + s[QY + i] + L.acy; s[X + i] = nx; s[Y + i] = ny
             mask |= 1 << i; if (touched) touched.add(g)
           }
         }
