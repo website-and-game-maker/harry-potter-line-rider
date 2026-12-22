@@ -32,6 +32,12 @@ npm install && pip install -r requirements.txt
 npm run score && npm run music && npm run track && npm run video
 ```
 
+Measure the result:
+
+```bash
+npm run judge
+```
+
 ## Credits
 
 - Based on the ideas of **DoodleChaos** and their music-synced Line Rider videos.
