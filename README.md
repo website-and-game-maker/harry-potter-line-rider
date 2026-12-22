@@ -17,7 +17,8 @@ A two-minute Line Rider film synced to the main Harry Potter theme. The finished
 | 4 | `src/export.js` | Exports the track, replays it in lr-core, fails unless every note is exact |
 | 5 | `src/scene.js`, `src/art.js`, `src/rider.js`, `src/timeline.js` | Artwork, camera, rider |
 | 6 | `src/build_video.sh` | Renders 60 fps with 4 sub-frames of motion blur each, then muxes |
-| 7 | `src/check_audio.py`, `src/check_motion.js`, `src/judge_video.py` | Measure note onsets, camera jerk, and sync in the finished file |
+| 7 | `src/encode_share.sh` | Two-pass encode of the master to under 100 MB, GitHub's file limit |
+| 8 | `src/check_audio.py`, `src/check_motion.js`, `src/judge_video.py` | Measure note onsets, camera jerk, and sync in the finished file |
 
 ## Rebuild
 

@@ -9,7 +9,8 @@
     "track": "node src/track.js 10 12 30 && cp build/track-10.json build/track.json && node src/export.js",
     "motion": "node src/check_motion.js",
     "judge": "node src/check_motion.js && python3 src/judge_video.py build/master.mp4",
-    "video": "sh src/build_video.sh build/master.mp4 1 4 14 veryfast"
+    "video": "sh src/build_video.sh build/master.mp4 1 4 14 veryfast",
+    "share": "src/encode_share.sh build/master.mp4 hedwigs-theme-line-rider.mp4"
   },
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",
