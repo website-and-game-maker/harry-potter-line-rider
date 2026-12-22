@@ -30,7 +30,7 @@ npm install && pip install -r requirements.txt
 ```
 
 ```bash
-npm run score && npm run music && npm run track && npm run video
+npm run score && npm run music && npm run track && npm run video && npm run share
 ```
 
 Measure the result:
