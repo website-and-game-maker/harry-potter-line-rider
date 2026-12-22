@@ -1,0 +1,17 @@
+{
+  "name": "harry-potter-line-rider",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A Line Rider track and film synced to Hedwig's Theme",
+  "scripts": {
+    "score": "mkdir -p build && python3 src/score.py",
+    "music": "python3 src/mix.py",
+    "track": "node src/track.js 10 12 30 && cp build/track-10.json build/track.json && node src/export.js",
+    "motion": "node src/check_motion.js",
+    "video": "sh src/build_video.sh build/master.mp4 1 4 14 veryfast"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "lr-core": "0.8.2"
+  }
+}
