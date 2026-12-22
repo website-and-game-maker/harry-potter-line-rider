@@ -1,0 +1,7 @@
+numpy
+scipy
+soundfile
+mido
+opencv-python-headless
+pillow
+Hershey-Fonts
